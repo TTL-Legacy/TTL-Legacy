@@ -174,6 +174,25 @@ fn test_withdraw_fails_when_owner_not_on_whitelist() {
 }
 
 #[test]
+fn test_invalid_amount_does_not_bypass_whitelist_check() {
+    let (env, owner, _beneficiary, vault_id, client) = setup_whitelist();
+
+    // Configure a whitelist that excludes the owner. The destination check
+    // must run before amount validation, so malformed requests cannot probe or
+    // consume withdrawal quota for an unauthorised destination.
+    let other = Address::generate(&env);
+    client.add_whitelist_destination(&vault_id, &owner, &other);
+
+    let result = client.try_withdraw(&vault_id, &owner, &0, &None, &None, &None);
+    assert_eq!(
+        result.unwrap_err().unwrap(),
+        soroban_sdk::Error::from_contract_error(
+            ContractError::WithdrawalDestinationNotWhitelisted as u32,
+        )
+    );
+}
+
+#[test]
 fn test_withdraw_fails_after_owner_removed_from_whitelist() {
     let (_env, owner, _beneficiary, vault_id, client) = setup_whitelist();
 
