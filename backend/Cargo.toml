@@ -14,7 +14,7 @@ actix-rt = "2"
 # actually builds.
 axum = "0.8"
 tokio = { version = "1", features = ["full"] }
-tokio-tungstenite = "0.21"
+tokio-tungstenite = "0.30"
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
