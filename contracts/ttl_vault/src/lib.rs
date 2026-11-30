@@ -17446,6 +17446,10 @@ impl TtlVaultContract {
         amount: i128,
         destination: &Address,
     ) -> Result<Vault, ContractError> {
+        // Check the destination before amount and rate-limit validation. A
+        // caller who is not allowed to withdraw must not be able to probe or
+        // consume withdrawal quota with malformed amounts.
+        Self::check_whitelisted(env, vault_id, destination)?;
         if amount <= 0 {
             return Err(ContractError::InvalidAmount);
         }
@@ -17481,7 +17485,6 @@ impl TtlVaultContract {
                 .ok_or(ContractError::WithdrawalRateLimitExceeded)?;
         }
 
-        Self::check_whitelisted(env, vault_id, destination)?;
         Ok(updated_vault)
     }
 
