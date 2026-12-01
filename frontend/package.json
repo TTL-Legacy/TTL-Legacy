@@ -2,10 +2,10 @@
   "name": "ttl-legacy-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "TTL-Legacy dashboard frontend — Passkey-powered vault management UI",
+  "description": "TTL-Legacy dashboard frontend \u2014 Passkey-powered vault management UI",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "node init && vite",
+    "build": "node init && tsc && vite build",
     "preview": "vite preview",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch",
@@ -41,7 +41,9 @@
   "jest": {
     "testEnvironment": "jsdom",
     "preset": "ts-jest",
-    "setupFilesAfterEnv": ["<rootDir>/src/setupTests.ts"],
+    "setupFilesAfterEnv": [
+      "<rootDir>/src/setupTests.ts"
+    ],
     "moduleNameMapper": {
       "\\.(css|less|scss|sass)$": "<rootDir>/src/__mocks__/styleMock.js"
     }

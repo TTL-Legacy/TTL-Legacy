@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ttl-legacy-test-db
+    environment:
+      POSTGRES_USER: ttl_user
+      POSTGRES_PASSWORD: ttl_password
+      POSTGRES_DB: ttl_legacy_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ttl_user -d ttl_legacy_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: ttl-legacy-test-redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ttl-legacy-test-backend
+    environment:
+      DATABASE_URL: postgres://ttl_user:ttl_password@db:5432/ttl_legacy_test
+      REDIS_URL: redis://redis:6379
+      RATE_LIMIT_STORE: redis
+      RATE_LIMIT_FAIL_MODE: local
+      NODE_ID: backend-test
+      CONSENSUS_STRATEGY: last_write_wins
+      RUST_LOG: info
+    ports:
+      - "3001:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s

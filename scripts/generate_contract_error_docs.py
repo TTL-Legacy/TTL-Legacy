@@ -9,6 +9,8 @@ description. CI runs this script and fails if the committed doc drifts.
 import re
 from pathlib import Path
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "contracts" / "ttl_vault" / "src" / "lib.rs"
 OUTPUT = ROOT / "docs" / "contract-errors.md"
