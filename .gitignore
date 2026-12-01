@@ -25,14 +25,11 @@ contracts/ttl_vault/fuzz/artifacts/
 contracts/ttl_vault/fuzz/target/
 
 # Environment files
-.env
-.env.local
 .env.*.local
 .env.mainnet
 .env.testnet
 
 # ── Editor / IDE ─────────────────────────────────────────────────────────────
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -84,3 +81,4 @@ target/
 
 # PR description drafts (local development)
 pr-description*.md
+config.bat

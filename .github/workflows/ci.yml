@@ -107,6 +107,14 @@ jobs:
       - name: Run tests
         run: cargo test --workspace
 
+      - name: Start integration test services
+        run: docker compose -f docker-compose.test.yml up -d --wait
+
+      - name: Run integration tests
+        run: cargo test --workspace --test integration
+        env:
+          DATABASE_URL: postgres://test:test@localhost:5432/ttl_vault_test
+
       - name: Check formatting
         run: cargo fmt --all -- --check
 

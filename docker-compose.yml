@@ -81,3 +81,6 @@ services:
 volumes:
   postgres_data:
   quickstart_data:
+
+# Note: docker-compose.test.yml is a separate file for CI integration tests.
+# Run it with: docker compose -f docker-compose.test.yml up --abort-on-container-exit
