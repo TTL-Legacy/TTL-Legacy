@@ -59,5 +59,30 @@
     "charCount": "{{current}} / {{max}}",
     "saveError": "Échec de l'enregistrement. Veuillez réessayer.",
     "ariaLabel": "Notes pour le coffre-fort {{vaultId}}"
+  },
+  "upgradeProposal": {
+    "title": "Propositions de mise à niveau",
+    "pending": "En attente",
+    "timelockLabel": "Délai de verrouillage",
+    "unlocksIn": "Déverrouillage dans {{time}}",
+    "unlocked": "Délai de verrouillage écoulé",
+    "approve": "Approuver",
+    "reject": "Rejeter",
+    "adminOnlyNotice": "Seul l’administrateur du contrat peut approuver ou rejeter les propositions de mise à niveau.",
+    "empty": "Aucune proposition de mise à niveau en attente",
+    "approveSuccess": "Proposition de mise à niveau approuvée",
+    "rejectSuccess": "Proposition de mise à niveau rejetée",
+    "approveError": "Impossible d’approuver la proposition de mise à niveau",
+    "rejectError": "Impossible de rejeter la proposition de mise à niveau",
+    "refresh": "Actualiser",
+    "loading": "Chargement des propositions…",
+    "error": "Impossible de charger les propositions : {{message}}",
+    "retry": "Réessayer",
+    "proposalFallbackTitle": "Proposition {{id}}",
+    "newWasmHash": "Empreinte du nouveau WASM : {{hash}}",
+    "proposer": "Proposé par {{address}}",
+    "timelockUnknown": "Inconnu",
+    "processing": "Traitement en cours…",
+    "actionError": "Échec de l’action : {{message}}"
   }
 }
