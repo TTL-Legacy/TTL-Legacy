@@ -53,7 +53,17 @@
     "approveSuccess": "Upgrade proposal approved",
     "rejectSuccess": "Upgrade proposal rejected",
     "approveError": "Failed to approve upgrade proposal",
-    "rejectError": "Failed to reject upgrade proposal"
+    "rejectError": "Failed to reject upgrade proposal",
+    "refresh": "Refresh",
+    "loading": "Loading proposals…",
+    "error": "Could not load proposals: {{message}}",
+    "retry": "Retry",
+    "proposalFallbackTitle": "Proposal {{id}}",
+    "newWasmHash": "New WASM hash: {{hash}}",
+    "proposer": "Proposed by {{address}}",
+    "timelockUnknown": "Unknown",
+    "processing": "Processing…",
+    "actionError": "Action failed: {{message}}"
   },
   "common": {
     "loading": "Loading…",

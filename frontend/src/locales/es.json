@@ -59,5 +59,30 @@
     "charCount": "{{current}} / {{max}}",
     "saveError": "Error al guardar. Por favor, intente de nuevo.",
     "ariaLabel": "Notas para la bóveda {{vaultId}}"
+  },
+  "upgradeProposal": {
+    "title": "Propuestas de actualización",
+    "pending": "Pendiente",
+    "timelockLabel": "Bloqueo temporal",
+    "unlocksIn": "Se desbloquea en {{time}}",
+    "unlocked": "Plazo de bloqueo finalizado",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "adminOnlyNotice": "Solo el administrador del contrato puede aprobar o rechazar propuestas de actualización.",
+    "empty": "No hay propuestas de actualización pendientes",
+    "approveSuccess": "Propuesta de actualización aprobada",
+    "rejectSuccess": "Propuesta de actualización rechazada",
+    "approveError": "No se pudo aprobar la propuesta de actualización",
+    "rejectError": "No se pudo rechazar la propuesta de actualización",
+    "refresh": "Actualizar",
+    "loading": "Cargando propuestas…",
+    "error": "No se pudieron cargar las propuestas: {{message}}",
+    "retry": "Reintentar",
+    "proposalFallbackTitle": "Propuesta {{id}}",
+    "newWasmHash": "Hash del nuevo WASM: {{hash}}",
+    "proposer": "Propuesta por {{address}}",
+    "timelockUnknown": "Desconocido",
+    "processing": "Procesando…",
+    "actionError": "Error al realizar la acción: {{message}}"
   }
 }

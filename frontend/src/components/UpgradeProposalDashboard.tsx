@@ -120,7 +120,7 @@ const UpgradeProposalDashboard: React.FC<UpgradeProposalDashboardProps> = ({
   onApprove,
   onReject,
 }) => {
-  const { t } = useTranslation('upgradeProposal');
+  const { t } = useTranslation('translation', { keyPrefix: 'upgradeProposal' });
 
   const [proposals, setProposals] = useState<UpgradeProposal[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -238,7 +238,7 @@ const UpgradeProposalDashboard: React.FC<UpgradeProposalDashboardProps> = ({
     if (endsAt === null) {
       return (
         <span className="upgrade-proposal__countdown upgrade-proposal__countdown--unknown">
-          {t('timelock.unknown')}
+          {t('timelockUnknown')}
         </span>
       );
     }
@@ -246,7 +246,7 @@ const UpgradeProposalDashboard: React.FC<UpgradeProposalDashboardProps> = ({
     if (remaining <= 0) {
       return (
         <span className="upgrade-proposal__countdown upgrade-proposal__countdown--ready">
-          {t('timelock.ready')}
+          {t('unlocked')}
         </span>
       );
     }
@@ -256,7 +256,7 @@ const UpgradeProposalDashboard: React.FC<UpgradeProposalDashboardProps> = ({
         aria-live="polite"
         data-testid={`countdown-${proposal.id}`}
       >
-        {t('timelock.remaining', { time: formatDuration(remaining) })}
+        {t('unlocksIn', { time: formatDuration(remaining) })}
       </span>
     );
   };
@@ -339,7 +339,7 @@ const UpgradeProposalDashboard: React.FC<UpgradeProposalDashboardProps> = ({
                     </p>
                   )}
                   <p className="upgrade-proposal__timelock">
-                    {t('timelock.label')}: {renderCountdown(proposal)}
+                    {t('timelockLabel')}: {renderCountdown(proposal)}
                   </p>
                 </div>
 
@@ -351,7 +351,7 @@ const UpgradeProposalDashboard: React.FC<UpgradeProposalDashboardProps> = ({
                       onClick={() => void handleAction(proposal, 'approve')}
                       disabled={pending}
                     >
-                      {pending ? t('actions.processing') : t('actions.approve')}
+                      {pending ? t('processing') : t('approve')}
                     </button>
                     <button
                       type="button"
@@ -359,7 +359,7 @@ const UpgradeProposalDashboard: React.FC<UpgradeProposalDashboardProps> = ({
                       onClick={() => void handleAction(proposal, 'reject')}
                       disabled={pending}
                     >
-                      {pending ? t('actions.processing') : t('actions.reject')}
+                      {pending ? t('processing') : t('reject')}
                     </button>
                   </div>
                 )}
